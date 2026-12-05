@@ -49,37 +49,41 @@ def home(request):
         cb_form = CallbackRequestForm(request.POST)
         if cb_form.is_valid():
             cb_form.save()
-            messages.success(request, "درخواست مشاوره شما ثبت شد. کارشناسان هژیر مارکت به‌زودی تماس می‌گیرند.")
+            messages.success(request, "درخواست مشاوره شما ثبت شد. کارشناسان آرین استور به‌زودی تماس می‌گیرند.")
             return redirect("store:home")
     else:
         cb_form = CallbackRequestForm()
 
-    categories = Category.objects.all()
+    categories = (
+        Category.objects.filter(products__status=Product.STATUS_PUBLISHED)
+        .distinct()
+        .order_by("sort_order", "name")
+    )
     featured_slugs = [
-        "vgr-v-760-epilator",
-        "vgr-v-733-waterproof",
-        "dsp-70019u-epilator",
-        "wahl-magic-clip-cordless",
-        "philips-ph-999-straightener",
-        "littmann-classic-3-stethoscope",
-        "gucci-flora-gorgeous-gardenia-intense",
-        "louis-vuitton-imagination-dhh",
-        "amouage-purpose-luzi",
-        "splendor-green-bell",
-        "pour-un-homme-luzi",
-        "you-amber-luzi",
+        "beanie-classic-grey",
+        "flatcap-camel",
+        "fedora-navy",
+        "scarf-merino-plaid",
+        "blender-glass-1500",
+        "kettle-steel-1800",
+        "toaster-retro-2slice",
+        "espresso-compact-black",
+        "brake-disc-front",
+        "headlight-assembly",
+        "oil-filter-oneway",
+        "shock-absorber-pair",
     ]
     f_map = {p.slug: p for p in _published_products().filter(slug__in=featured_slugs)}
     featured = [f_map[s] for s in featured_slugs if s in f_map]
     if len(featured) < 12:
         featured = list(_published_products().filter(is_featured=True)[:12])
     compare_slugs = [
-        "vgr-v-760-epilator",
-        "littmann-classic-3-stethoscope",
-        "gucci-flora-gorgeous-gardenia-intense",
-        "bosch-wb-01mg-meat-grinder",
-        "philips-ph-999-straightener",
-        "surface-laptop-4-gen11",
+        "beanie-classic-grey",
+        "blender-glass-1500",
+        "brake-disc-front",
+        "fedora-navy",
+        "espresso-compact-black",
+        "headlight-assembly",
     ]
     by_slug = {p.slug: p for p in _published_products().filter(slug__in=compare_slugs)}
     compare_items = [by_slug[s] for s in compare_slugs if s in by_slug]
@@ -99,7 +103,11 @@ def home(request):
 
 
 def category_list(request):
-    categories = Category.objects.all()
+    categories = (
+        Category.objects.filter(products__status=Product.STATUS_PUBLISHED)
+        .distinct()
+        .order_by("sort_order", "name")
+    )
     return render(request, "store/category_list.html", {"categories": categories})
 
 

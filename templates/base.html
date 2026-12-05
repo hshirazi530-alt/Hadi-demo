@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{% block title %}Hazhirmarket | ابزارهای زیبایی و مراقبت شخصی{% endblock %}</title>
+  <title>{% block title %}آرین استور | کلاه، لوازم خانگی و لوازم یدکی خودرو{% endblock %}</title>
   <link rel="manifest" href="{% url 'store:pwa_manifest' %}" />
   <link rel="stylesheet" href="{% static 'css/store.css' %}" />
 </head>
@@ -12,7 +12,7 @@
   <!-- Top Bar -->
   <div class="topbar">
     <div class="container topbar-inner">
-      <span>{{ site.brand_en|default:"HAZHIR MARKET" }} · انتخابی آگاهانه برای مراقبت روزانه</span>
+      <span>{{ site.brand_en|default:"ARIAN STORE" }} · انتخابی آگاهانه برای مراقبت روزانه</span>
       <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
         <a href="{{ site.telegram_channel }}" target="_blank" rel="noopener" class="brand-pill">
           کانال همکاری · فروش عمده، جدا از فروش تک
@@ -28,11 +28,11 @@
       <a href="{% url 'store:home' %}" class="brand">
         <img
           src="/static/assets/imgs/theme/hejrmarket-logo-240.png"
-          alt="{{ site.brand_name|default:'هژیر مارکت' }}"
+          alt="{{ site.brand_name|default:'آرین استور' }}"
           onerror="this.style.display='none'"
         />
         <span class="brand-text">
-          <span>{{ site.brand_name|default:"هژیر مارکت" }}</span>
+          <span>{{ site.brand_name|default:"آرین استور" }}</span>
           <small>انتخابی آگاهانه برای مراقبت روزانه</small>
         </span>
       </a>
@@ -65,17 +65,15 @@
         <nav class="main-menu">
           <a href="{% url 'store:home' %}">صفحه اصلی</a>
           <a href="{% url 'store:product_list' %}">محصولات</a>
-          <a href="/category/personal-care/">لوازم شخصی</a>
-          <a href="/category/health/">سلامت</a>
-          <a href="/category/perfumes/">عطر و ادکلن</a>
-          <a href="/category/home-appliances/">لوازم خانگی</a>
-          <a href="/category/digital-accessories/">دیجیتال</a>
+          <a href="/category/kolah-shal/">کلاه و شال</a>
+          <a href="/category/khanegi/">لوازم خانگی</a>
+          <a href="/category/khodro/">لوازم یدکی خودرو</a>
           <a href="{% url 'store:purchase_guide' %}">راهنمای خرید</a>
         </nav>
       </div>
       <div class="hotline">
         <div>
-          <strong>{{ site.phone|default:"09186555100" }}</strong>
+          <strong>{{ site.phone|default:"09185550123" }}</strong>
           <small>پشتیبانی و مشاوره خرید</small>
         </div>
       </div>
@@ -104,7 +102,7 @@
         />
         <strong style="color:var(--text); font-size:1.1rem;">{{ site.brand_name }}</strong>
         <p class="small muted">{{ site.tagline }}</p>
-        <p class="small muted">© 2026 هژیر مارکت — تمامی حقوق محفوظ است</p>
+        <p class="small muted">© 2026 آرین استور — تمامی حقوق محفوظ است</p>
       </div>
       <div class="small" style="display:grid; gap:6px; align-content:start;">
         <strong style="color:var(--brand); margin-bottom:4px;">دسترسی سریع</strong>
@@ -116,7 +114,7 @@
         <a href="{% url 'store:order_track_search' %}">پیگیری سفارش</a>
       </div>
       <div class="small" style="display:grid; gap:6px; align-content:start;">
-        <strong style="color:var(--brand); margin-bottom:4px;">ارتباط با {{ site.brand_en|default:"Hazhirmarket" }}</strong>
+        <strong style="color:var(--brand); margin-bottom:4px;">ارتباط با {{ site.brand_en|default:"ARIAN STORE" }}</strong>
         <span>تلفن: <a href="tel:{{ site.phone }}">{{ site.phone }}</a></span>
         <span>ایمیل: <a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
         <span>نشانی فروشگاه: {{ site.address }}</span>
@@ -124,7 +122,7 @@
     </div>
   </footer>
 
-  <!-- Exact Floating Help Drawer (Matching hazhirmarket.com) -->
+  <!-- Floating Help Drawer -->
   <button class="help-fab" type="button" onclick="toggleHelpDrawer()">راهنمای خرید</button>
   <div id="helpDrawer" class="help-drawer">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
@@ -145,7 +143,7 @@
 
     <div class="small" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
       <a href="{{ site.instagram_url }}" target="_blank" style="color:var(--brand);font-weight:700;">اینستاگرام</a> ·
-      <a href="https://t.me/hazhir_markett" target="_blank" style="color:var(--brand);font-weight:700;">تلگرام</a> ·
+      <a href="https://t.me/arianstore_support" target="_blank" style="color:var(--brand);font-weight:700;">تلگرام</a> ·
       <a href="{{ site.whatsapp_url }}" target="_blank" style="color:var(--brand);font-weight:700;">واتس‌اپ</a>
     </div>
 
@@ -162,7 +160,7 @@
       "محصولات را بررسی کنید و برای مشاوره از راه‌های ارتباطی پایین استفاده کنید.",
       "اگر برای کالایی گارانتی ارائه شود، مدت و هزینهٔ آن در صفحهٔ همان کالا نمایش داده می‌شود.",
       "برای زمان و هزینهٔ ارسال یا پیگیری سفارش از راه‌های ارتباطی یا صفحه پیگیری استفاده کنید.",
-      "برای ارتباط مستقیم با فروشگاه با شماره 09186555100 یا ایمیل markethazhir@gmail.com در ارتباط باشید."
+      "برای ارتباط مستقیم با فروشگاه با شماره 09185550123 یا ایمیل info@arianstore.example در ارتباط باشید."
     ];
     function showHelpTopic(idx, btn) {
       document.getElementById("helpTopicText").textContent = helpTopics[idx] || "";
