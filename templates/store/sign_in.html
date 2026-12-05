@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}ورود به حساب کاربری | {{ site.brand_name }}{% endblock %}
+{% block content %}
+<div class="container" style="max-width:460px;">
+  <div class="card">
+    <h1 style="margin:0 0 12px; font-size:1.3rem;">ورود به پنل</h1>
+    <form method="post" style="display:grid; gap:12px;">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">ورود</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

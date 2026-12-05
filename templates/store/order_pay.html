@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load store_tags %}
+{% block title %}پرداخت سفارش {{ order.reference }} | {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:680px;">
+  <div class="card">
+    <span class="badge badge-warn">آماده پرداخت</span>
+    <h1 style="margin:10px 0 8px; font-size:1.35rem;">سفارش شماره {{ order.reference }}</h1>
+    <p class="muted small">خریدار: {{ order.full_name }} · {{ order.phone }} · {{ order.city }}</p>
+    <div style="font-size:1.3rem; font-weight:800; margin:16px 0;">مبلغ قابل پرداخت: {{ order.total_toman|price_comma }} تومان</div>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-primary" style="width:100%;">پرداخت آنلاین و تایید سفارش (شبیه‌ساز درگاه زرین‌پال)</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

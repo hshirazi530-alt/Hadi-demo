@@ -1,0 +1,411 @@
+{% extends "base.html" %}
+{% load store_tags %}
+
+{% block content %}
+<div class="container">
+  <!-- Section 1: Exact 6-Slide Full-Bleed HazhirMarket Hero Slider -->
+  <section class="hero-slider" aria-label="اسلایدر اصلی هژیر مارکت">
+    <!-- Slide 1 -->
+    <div class="hero-slide active">
+      <img class="hero-bg" src="/static/assets/imgs/beauty/hero/hero-feature-personal-v2.webp"
+           alt="آراستگی در هر لحظه" onerror="this.src='/static/assets/fallback-card.svg'" />
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <span class="badge badge-brand">انتخابی برای آراستگی</span>
+        <h2>آراستگی، در هر لحظه</h2>
+        <p>ابزارهای اصلاح و مراقبت شخصی را متناسب با سبک خود انتخاب کنید.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="{% url 'store:product_list' %}" class="btn btn-primary">دیدن محصولات</a>
+          <a href="{% url 'store:category_list' %}" class="btn btn-outline">همهٔ دسته‌بندی‌ها</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide">
+      <img class="hero-bg" src="/static/assets/imgs/hazhir-visual-2026/banners/collection-products.webp"
+           alt="درخشش طبیعی در آرامش خانه" onerror="this.src='/static/assets/fallback-card.svg'" />
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <span class="badge badge-brand">مراقبت حرفه‌ای از پوست</span>
+        <h2>درخشش طبیعی، در آرامش خانه</h2>
+        <p>دستگاه‌های نور IPL و محصولات مراقبت پوست را متناسب با نیاز خود انتخاب کنید.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="{% url 'store:product_list' %}" class="btn btn-primary">دیدن محصولات</a>
+          <a href="{% url 'store:category_list' %}" class="btn btn-outline">همهٔ دسته‌بندی‌ها</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="hero-slide">
+      <img class="hero-bg" src="/static/assets/imgs/hazhir-visual-2026/categories/category-shaver.webp"
+           alt="انتخابی دقیق برای استایلی ماندگار" onerror="this.src='/static/assets/fallback-card.svg'" />
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <span class="badge badge-brand">آراستگی به سبک شما</span>
+        <h2>انتخابی دقیق، برای استایلی ماندگار</h2>
+        <p>ابزارهای اصلاح را برای ساختن سبک دلخواه خود بررسی و انتخاب کنید.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="{% url 'store:product_list' %}" class="btn btn-primary">دیدن محصولات</a>
+          <a href="{% url 'store:category_list' %}" class="btn btn-outline">همهٔ دسته‌بندی‌ها</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 (Exact Main H1 Slide) -->
+    <div class="hero-slide">
+      <img class="hero-bg" src="/static/assets/imgs/beauty/hero/home-appliances-hero-v3.webp"
+           alt="لوازم خانگی و آشپزخانه" onerror="this.src='/static/assets/fallback-card.svg'" />
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <span class="badge badge-brand">انتخابی برای خانهٔ شما</span>
+        <h1>آشپزخانه‌ای مدرن، خانه‌ای گرم‌تر</h1>
+        <p>لوازم خانگی و آشپزخانه را با سلیقهٔ خود انتخاب کنید و به روزمره‌ها جلوه‌ای تازه ببخشید.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="{% url 'store:product_list' %}" class="btn btn-primary">دیدن محصولات</a>
+          <a href="{% url 'store:category_list' %}" class="btn btn-outline">همهٔ دسته‌بندی‌ها</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="hero-slide">
+      <img class="hero-bg" src="/static/assets/imgs/beauty/hero/hero-feature-personal-v2.webp"
+           alt="اصلاح دقیق آراستگی بی‌نقص" onerror="this.src='/static/assets/fallback-card.svg'" />
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <span class="badge badge-brand">اصلاح و مراقبت شخصی</span>
+        <h2>اصلاح دقیق، آراستگی بی‌نقص</h2>
+        <p>ماشین‌های اصلاح و لوازم مراقبت شخصی، برای آراستگی هر روز.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/category/personal-care/" class="btn btn-primary">مشاهده لوازم شخصی</a>
+          <a href="{% url 'store:category_list' %}" class="btn btn-outline">همهٔ دسته‌بندی‌ها</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="hero-slide slide-dark">
+      <img class="hero-bg" src="/static/assets/imgs/beauty/hero/hero-feature-digital-v2.webp"
+           alt="لپ‌تاپ، تبلت، کنسول بازی، تلفن همراه و هدفون" onerror="this.src='/static/assets/fallback-card.svg'" />
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <span class="badge badge-brand">قطعات و لوازم دیجیتال</span>
+        <h2>دنیای دیجیتال، همراه هر روز</h2>
+        <p>لوازم جانبی و قطعات مناسب دستگاه‌های روزمره‌ات را پیدا کن.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="/category/digital-accessories/" class="btn btn-primary">مشاهده لوازم دیجیتال</a>
+          <a href="{% url 'store:category_list' %}" class="btn btn-outline">همهٔ دسته‌بندی‌ها</a>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="hero-arrow prev" onclick="stepHero(-1)" aria-label="اسلاید قبلی">‹</button>
+    <button type="button" class="hero-arrow next" onclick="stepHero(1)" aria-label="اسلاید بعدی">›</button>
+
+    <div class="hero-controls">
+      <button type="button" class="hero-dot active" onclick="showHeroSlide(0)" aria-label="اسلاید ۱"></button>
+      <button type="button" class="hero-dot" onclick="showHeroSlide(1)" aria-label="اسلاید ۲"></button>
+      <button type="button" class="hero-dot" onclick="showHeroSlide(2)" aria-label="اسلاید ۳"></button>
+      <button type="button" class="hero-dot" onclick="showHeroSlide(3)" aria-label="اسلاید ۴"></button>
+      <button type="button" class="hero-dot" onclick="showHeroSlide(4)" aria-label="اسلاید ۵"></button>
+      <button type="button" class="hero-dot" onclick="showHeroSlide(5)" aria-label="اسلاید ۶"></button>
+      <button type="button" id="heroToggleBtn" class="hero-toggle" onclick="toggleHeroPlay()">توقف اسلایدر</button>
+    </div>
+  </section>
+
+  <!-- Section 2: 8 Exact HazhirMarket Categories -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">از کجا شروع کنیم؟</span>
+        <h2 class="section-title">دسته‌بندی‌های هژیر مارکت</h2>
+        <p class="muted small" style="margin:4px 0 0;">دستهٔ موردنظرت را انتخاب کن تا کالاهای مرتبط را در فروشگاه ببینی.</p>
+      </div>
+      <a href="{% url 'store:category_list' %}" class="btn btn-sm btn-outline">همهٔ دسته‌بندی‌ها ←</a>
+    </div>
+    <div class="grid-4">
+      {% for cat in categories %}
+      <a href="{{ cat.get_absolute_url }}" class="cat-card">
+        <div class="cat-thumb">
+          <img src="{{ cat.display_image }}" alt="{{ cat.name }}" onerror="this.src='/static/assets/fallback-card.svg'" />
+        </div>
+        <div class="cat-body">
+          <div>
+            <span class="small muted">دسته‌بندی فروشگاه</span>
+            <h3 style="margin:2px 0 6px; font-size:1.05rem;">{{ cat.name }}</h3>
+            <p class="muted small" style="margin:0;">{{ cat.description }}</p>
+          </div>
+          <span style="color:var(--brand); font-weight:700; font-size:0.84rem; margin-top:10px;">جست‌وجوی این دسته ←</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Section 3: Exact 12 Featured Products -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">محصولات اصلی هژیر مارکت</span>
+        <h2 class="section-title">محصولات پر فروش</h2>
+      </div>
+      <a href="{% url 'store:product_list' %}" class="btn btn-sm btn-outline">مشاهدهٔ همهٔ کالاها ←</a>
+    </div>
+    <div class="grid-4">
+      {% for p in featured %}
+      <div class="product-card">
+        <a href="{{ p.get_absolute_url }}" class="product-thumb">
+          <img src="{{ p.display_image }}" alt="{{ p.title }}" onerror="this.src='/static/assets/fallback-card.svg'" />
+        </a>
+        <div class="product-body">
+          <div>
+            <span class="small muted">{{ p.category.name }}</span>
+            <h3 class="product-title"><a href="{{ p.get_absolute_url }}">{{ p.title }}</a></h3>
+          </div>
+          <div>
+            <div class="price-tag" style="margin-bottom:10px;">{{ p.price_toman|price_comma }} تومان</div>
+            {% if p.in_stock %}
+            <form method="post" action="{% url 'store:cart_add' product_id=p.id %}">
+              {% csrf_token %}
+              <input type="hidden" name="qty" value="1" />
+              <button type="submit" class="btn btn-soft btn-sm" style="width:100%;">افزودن به سبد خرید</button>
+            </form>
+            {% else %}
+              <span class="btn btn-sm btn-disabled" style="width:100%;">ناموجود</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Section 4: Editorial 4-Banner Row 1 (Exact hazhirmarket.com visuals) -->
+  <section class="section grid-4">
+    <a href="/search/?q=اصلاح" class="promo-banner">
+      <img src="/static/assets/imgs/hazhir-visual-2026/banners/banner-01.webp" alt="مراقبت شخصی برای هر روز" onerror="this.src='/static/assets/fallback-card.svg'" />
+      <div class="promo-banner-body">
+        <small>هژیر مارکت</small>
+        <strong>مراقبت شخصی برای هر روز</strong>
+        <span>لوازم اصلاح · جست‌وجوی کالا ←</span>
+      </div>
+    </a>
+    <a href="/search/?q=اصلاح" class="promo-banner">
+      <img src="/static/assets/imgs/hazhir-visual-2026/banners/banner-02.webp" alt="انتخابی برای مراقبت شخصی" onerror="this.src='/static/assets/fallback-card.svg'" />
+      <div class="promo-banner-body">
+        <small>هژیر مارکت</small>
+        <strong>انتخابی برای مراقبت شخصی</strong>
+        <span>ابزارهای مراقبت · جست‌وجوی کالا ←</span>
+      </div>
+    </a>
+    <a href="/search/?q=ماشین اصلاح" class="promo-banner">
+      <img src="/static/assets/imgs/hazhir-visual-2026/banners/banner-03.webp" alt="اصلاح و پیرایش" onerror="this.src='/static/assets/fallback-card.svg'" />
+      <div class="promo-banner-body">
+        <small>هژیر مارکت</small>
+        <strong>اصلاح و پیرایش</strong>
+        <span>ماشین‌های اصلاح · جست‌وجوی کالا ←</span>
+      </div>
+    </a>
+    <a href="/search/?q=مخلوط" class="promo-banner">
+      <img src="/static/assets/imgs/hazhir-visual-2026/banners/banner-04.webp" alt="برای آشپزخانه شما" onerror="this.src='/static/assets/fallback-card.svg'" />
+      <div class="promo-banner-body">
+        <small>هژیر مارکت</small>
+        <strong>برای آشپزخانهٔ شما</strong>
+        <span>لوازم کاربردی خانه · جست‌وجوی کالا ←</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- Section 5: راهنمای خرید مطمئن در ۴ گام -->
+  <section class="section card" style="background:linear-gradient(135deg, #ffffff 0%, #fff8ee 100%);">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">خرید امن</span>
+        <h2 class="section-title">راهنمای خرید مطمئن در ۴ گام</h2>
+        <p class="muted small" style="margin:4px 0 0;">از انتخاب تا تحویل، کنار شما هستیم</p>
+      </div>
+      <a href="{% url 'store:purchase_guide' %}" class="btn btn-sm btn-dark">مشاهده راهنمای کامل</a>
+    </div>
+    <div class="grid-4">
+      <div class="card"><strong>۱. برنامه‌ریزی</strong><div class="muted small">نیازها و بودجه را مشخص کنید</div></div>
+      <div class="card"><strong>۲. اعتماد</strong><div class="muted small">فروشنده و اصالت کالا را بررسی کنید</div></div>
+      <div class="card"><strong>۳. شفافیت</strong><div class="muted small">هزینه‌های نهایی و شرایط مرجوعی را بخوانید</div></div>
+      <div class="card"><strong>۴. اطمینان</strong><div class="muted small">پرداخت امن و پیگیری ارسال</div></div>
+    </div>
+  </section>
+
+  <!-- Section 6: مجموعهٔ هژیر مارکت — انتخابی برای هر روز -->
+  <section class="section card" style="padding:0; overflow:hidden;">
+    <div class="grid-2" style="gap:0; align-items:center;">
+      <div style="padding:32px;">
+        <span class="eyebrow">مجموعهٔ هژیر مارکت</span>
+        <h2 class="section-title">انتخابی برای هر روز</h2>
+        <p class="muted small" style="margin:10px 0 18px;">دسته‌های فروشگاه را مرور کنید و انتخاب مناسب نیاز خود را پیدا کنید.</p>
+        <a href="{% url 'store:product_list' %}" class="btn btn-primary btn-sm">مشاهدهٔ محصولات ←</a>
+      </div>
+      <img src="/static/assets/imgs/hazhir-visual-2026/banners/collection-products.webp"
+           alt="مجموعهٔ هژیر مارکت" style="width:100%; height:260px; object-fit:cover;"
+           onerror="this.src='/static/assets/fallback-card.svg'" />
+    </div>
+  </section>
+
+  <!-- Section 7: Exact Transposed 6-Column Comparison Table -->
+  <section class="section card">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">مقایسهٔ مشخصات</span>
+        <h2 class="section-title">مقایسهٔ سریع محصولات منتخب</h2>
+        <p class="muted small" style="margin:4px 0 0;">قیمت و مشخصات هر کالا را پیش از تصمیم نهایی با هم بسنجید.</p>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th>مشخصات</th>
+            {% for item in compare_items %}
+              <th>
+                <a href="{{ item.get_absolute_url }}" style="display:grid; gap:6px; justify-items:center;">
+                  <img src="{{ item.display_image }}" alt="{{ item.title }}"
+                       style="width:58px; height:58px; object-fit:contain; border-radius:8px; background:#fff; padding:4px; border:1px solid var(--border);"
+                       onerror="this.src='/static/assets/fallback-card.svg'" />
+                  <span style="font-size:0.8rem; line-height:1.35;">{{ item.title|truncatechars:36 }}</span>
+                </a>
+              </th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-label">نوع محصول</td>
+            {% for item in compare_items %}
+              <td>{{ item.product_type_label|default:item.category.name }}</td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <td class="row-label">قیمت</td>
+            {% for item in compare_items %}
+              <td><strong style="color:var(--brand);">{{ item.price_toman|price_comma }} تومان</strong></td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <td class="row-label">وضعیت</td>
+            {% for item in compare_items %}
+              <td>
+                {% if item.in_stock %}
+                  <span class="badge badge-ok">موجود و آماده ارسال</span>
+                {% else %}
+                  <span class="badge badge-warn">ناموجود</span>
+                {% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <td class="row-label">اطلاعات بیشتر</td>
+            {% for item in compare_items %}
+              <td><a href="{{ item.get_absolute_url }}" style="color:var(--brand); font-weight:700;">مشاهدهٔ جزئیات</a></td>
+            {% endfor %}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 8: ایده‌های مراقبت شخصی -->
+  <section class="section card" style="background:linear-gradient(125deg, #fff8ee 0%, #f4f6fa 100%); border-color:#fde1bd;">
+    <div class="grid-2" style="align-items:center;">
+      <div>
+        <span class="badge badge-brand">✦ پیشنهادهای ویژه</span>
+        <h2 style="margin:10px 0 8px;">ایده‌های مراقبت شخصی — روتین روزانه، ساده و زیبا</h2>
+        <p class="muted" style="margin:0 0 18px;">برای انتخاب ابزارهای مراقبت شخصی، عنوان‌های فروشگاه را ببینید و پیش از انتخاب، اطلاعات هر کالا را بررسی کنید.</p>
+        <a href="/category/personal-care/" class="btn btn-primary">مشاهدهٔ محصولات مراقبت شخصی ←</a>
+      </div>
+      <div style="border-radius:16px; overflow:hidden; border:1px solid var(--border);">
+        <img src="/static/assets/imgs/hazhir-catalog-inquiry/bundle-concept.webp"
+             alt="ایده‌های مراقبت شخصی" style="width:100%; height:250px; object-fit:cover;"
+             onerror="this.src='/static/assets/fallback-card.svg'" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 9: داستان Hazhirmarket -->
+  <section class="section card">
+    <div class="grid-2" style="align-items:center;">
+      <div>
+        <span class="eyebrow">داستان Hazhirmarket</span>
+        <h2 class="section-title">انتخاب بهتر، با خیال آسوده‌تر</h2>
+        <p class="muted small">
+          پیدا کردن وسیلهٔ مناسب برای روتین روزانه نباید پیچیده باشد. در Hazhirmarket تلاش می‌کنیم مشخصات کالاها را روشن و دسترسی به ابزارهای مراقبت شخصی را ساده کنیم.
+        </p>
+        <p class="muted small">
+          اگر بین چند گزینه مردد هستی، پرسشت را برای ما بفرست. همکاران فروشگاه برای راهنمایی دربارهٔ انتخاب کالا با تو تماس می‌گیرند.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+          <a href="/search/?q=ریش‌تراش" class="btn btn-sm btn-outline">ریش‌تراش</a>
+          <a href="/search/?q=سشوار" class="btn btn-sm btn-outline">سشوار</a>
+          <a href="/search/?q=اتو" class="btn btn-sm btn-outline">اتو مو</a>
+        </div>
+      </div>
+      <div style="background:var(--surface-warm); border:1px solid #fde1bd; border-radius:15px; padding:24px; text-align:center;">
+        <img src="/static/assets/imgs/theme/hejrmarket-logo-120.png"
+             alt="Hazhirmarket" style="margin:0 auto 10px; height:64px;" onerror="this.style.display='none'" />
+        <strong>مشاوره مستقیم پیش از خرید</strong>
+        <div class="muted small">تلفن مستقیم: {{ site.phone }} · {{ site.address }}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 10: مشاوره خرید -->
+  <section id="contact-form" class="section card">
+    <div class="grid-2">
+      <div>
+        <span class="eyebrow">مشاوره خرید</span>
+        <h2 class="section-title">برای انتخاب محصول مشورت می‌خواهی؟</h2>
+        <p class="muted small">نام و شمارهٔ تماست را بنویس و کوتاه بگو دنبال چه محصولی هستی. درخواستت در فروشگاه ثبت می‌شود تا برای راهنمایی با تو تماس بگیریم.</p>
+        <div style="margin-top:14px; font-weight:700;">
+          ☎ تماس مستقیم: <a href="tel:{{ site.phone }}" style="color:var(--brand);">{{ site.phone }}</a>
+        </div>
+      </div>
+      <form method="post" style="display:grid; gap:10px;">
+        {% csrf_token %}
+        {{ cb_form.full_name }}
+        <div>
+          {{ cb_form.phone }}
+          <small class="muted" style="font-size:0.74rem;">پس از پیش‌شمارهٔ ثابت +989، ۹ رقم شمارهٔ همراه را وارد کنید.</small>
+        </div>
+        {{ cb_form.email }}
+        {{ cb_form.product_interest }}
+        <button type="submit" class="btn btn-primary">ثبت درخواست تماس</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script>
+  let currentHero = 0;
+  let heroPlaying = true;
+  const heroSlides = document.querySelectorAll(".hero-slide");
+  const heroDots = document.querySelectorAll(".hero-dot");
+
+  function showHeroSlide(idx) {
+    if (!heroSlides.length) return;
+    currentHero = (idx + heroSlides.length) % heroSlides.length;
+    heroSlides.forEach((s, i) => s.classList.toggle("active", i === currentHero));
+    heroDots.forEach((d, i) => d.classList.toggle("active", i === currentHero));
+  }
+  function stepHero(delta) {
+    showHeroSlide(currentHero + delta);
+  }
+  setInterval(() => {
+    if (heroPlaying) stepHero(1);
+  }, 5500);
+
+  function toggleHeroPlay() {
+    heroPlaying = !heroPlaying;
+    const btn = document.getElementById("heroToggleBtn");
+    if (btn) btn.textContent = heroPlaying ? "توقف اسلایدر" : "پخش اسلایدر";
+  }
+</script>
+{% endblock %}

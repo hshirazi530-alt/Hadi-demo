@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load store_tags %}
+{% block title %}{% if active_category %}{{ active_category.name }}{% else %}فروشگاه{% endif %} | {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">فروشگاه {{ site.brand_name }}</span>
+      <h1 class="section-title">{% if active_category %}{{ active_category.name }}{% else %}همهٔ محصولات فروشگاه{% endif %}</h1>
+      {% if q %}<div class="muted small">نتایج جست‌وجو برای: «{{ q }}»</div>{% endif %}
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+      <a href="?{% if q %}q={{ q }}&{% endif %}sort=price_asc" class="btn btn-sm {% if sort == 'price_asc' %}btn-dark{% else %}btn-outline{% endif %}">ارزان‌ترین</a>
+      <a href="?{% if q %}q={{ q }}&{% endif %}sort=price_desc" class="btn btn-sm {% if sort == 'price_desc' %}btn-dark{% else %}btn-outline{% endif %}">گران‌ترین</a>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px;">
+    <a href="{% url 'store:product_list' %}" class="btn btn-sm {% if not active_category %}btn-primary{% else %}btn-outline{% endif %}">همه</a>
+    {% for c in categories %}
+      <a href="{{ c.get_absolute_url }}" class="btn btn-sm {% if active_category and active_category.id == c.id %}btn-primary{% else %}btn-outline{% endif %}">{{ c.name }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="grid-4">
+    {% for p in products %}
+    <div class="product-card">
+      <a href="{{ p.get_absolute_url }}" class="product-thumb">
+        <img src="{{ p.display_image }}" alt="{{ p.title }}" onerror="this.src='/static/assets/fallback-card.svg'" />
+      </a>
+      <div class="product-body">
+        <div>
+          <span class="small muted">{{ p.category.name }}</span>
+          <h2 class="product-title"><a href="{{ p.get_absolute_url }}">{{ p.title }}</a></h2>
+          <p class="muted small" style="margin:0;">{{ p.short_summary }}</p>
+        </div>
+        <div>
+          <div class="price-tag" style="margin-bottom:10px;">{{ p.price_toman|price_comma }} تومان</div>
+          {% if p.in_stock %}
+          <form method="post" action="{% url 'store:cart_add' product_id=p.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="qty" value="1" />
+            <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">افزودن به سبد خرید</button>
+          </form>
+          {% else %}
+            <span class="btn btn-sm btn-disabled" style="width:100%;">ناموجود</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% empty %}
+      <div class="card" style="grid-column:1 / -1; text-align:center;">محصولی با این مشخصات یافت نشد.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

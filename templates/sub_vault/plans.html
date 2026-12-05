@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}اشتراک ویژه و فایل‌های دانلودی | {{ site.brand_name }}{% endblock %}
+{% block content %}
+<section class="container">
+  <div class="card" style="padding:24px; margin-bottom:20px; background:linear-gradient(120deg,#fff8ee 0%,#fde1bd 100%);">
+    <span class="badge badge-brand">دسترسی اشتراکی (USDT / کارت)</span>
+    <h1 style="margin:10px 0 8px;">پلن‌های اشتراک و پکیج‌های دانلودی {{ site.brand_name }}</h1>
+    <p class="muted" style="margin:0;">با فعال‌سازی اشتراک، به لیست قیمت لحظه‌ای همکاری، کاتالوگ‌های آماده و فایل‌های اختصاصی دسترسی خواهید داشت.</p>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:24px;">
+    {% for plan in plans %}
+      <article class="card" style="padding:20px; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <span class="badge badge-brand">{{ plan.duration_days }} روزه</span>
+          <h2 style="margin:10px 0 6px; font-size:1.15rem;">{{ plan.name }}</h2>
+          <p class="small muted">{{ plan.description }}</p>
+          <p style="font-size:1.25rem; font-weight:800; color:var(--brand); margin:12px 0;">
+            ${{ plan.price_usdt }} USDT
+            <small class="muted" style="font-size:.82rem; font-weight:500;">({{ plan.price_toman }} تومان)</small>
+          </p>
+        </div>
+
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'sub_vault:subscribe_submit' plan.slug %}" style="display:grid; gap:8px;">
+            {% csrf_token %}
+            <select name="payment_method" style="padding:8px; border:1px solid var(--border); border-radius:8px;">
+              <option value="USDT (BEP-20)">USDT — شبکه BNB Smart Chain (BEP-20)</option>
+              <option value="USDT (TRC-20)">USDT — شبکه ترون (TRC-20)</option>
+              <option value="Card / Transfer">واریز ریالی / کارت‌به‌کارت</option>
+            </select>
+            <input type="text" name="tx_reference" required placeholder="هش تراکنش (TxID) یا کد پیگیری را وارد کنید" style="padding:8px; border:1px solid var(--border); border-radius:8px;" />
+            <button type="submit" class="btn btn-primary btn-sm">ثبت درخواست اشتراک</button>
+          </form>
+        {% else %}
+          <a href="{% url 'store:sign_in' %}" class="btn btn-outline btn-sm">برای خرید اشتراک وارد شوید</a>
+        {% endif %}
+      </article>
+    {% empty %}
+      <p class="muted">در حال حاضر پلنی ثبت نشده است.</p>
+    {% endfor %}
+  </div>
+
+  {% if user.is_authenticated and user_subs %}
+    <div class="card" style="padding:18px; margin-bottom:20px;">
+      <h3 style="margin-top:0;">وضعیت اشتراک‌های من</h3>
+      <ul class="small" style="margin:0; padding-right:18px;">
+        {% for s in user_subs %}
+          <li><strong>{{ s.plan.name }}</strong> — {{ s.get_status_display }} (کد: <code>{{ s.tx_reference }}</code>){% if s.expires_at %} — انقضا: {{ s.expires_at|date:"Y-m-d" }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <div class="card" style="padding:18px;">
+    <h3 style="margin-top:0;">فایل‌های دانلودی اشتراکی</h3>
+    {% for asset in assets %}
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border);">
+        <span><strong>{{ asset.title }}</strong> <small class="muted">({{ asset.download_count }} دانلود)</small></span>
+        {% if has_active %}
+          <a href="{% url 'sub_vault:download_asset' asset.slug %}" class="btn btn-primary btn-sm">دانلود فایل</a>
+        {% else %}
+          <span class="small muted">نیازمند اشتراک فعال</span>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p class="small muted">فایلی هنوز در مخزن اشتراکی قرار نگرفته است (از پنل مدیریت اضافه کنید).</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

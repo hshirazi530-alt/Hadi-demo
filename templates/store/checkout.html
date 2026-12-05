@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load store_tags %}
+{% block title %}تکمیل سفارش | {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container grid-2">
+  <div class="card">
+    <h1 style="margin:0 0 14px; font-size:1.3rem;">اطلاعات تحویل سفارش</h1>
+    <form method="post" style="display:grid; gap:12px;">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">ثبت سفارش و ورود به مرحله پرداخت</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2 style="margin:0 0 12px; font-size:1.15rem;">خلاصه سبد خرید</h2>
+    {% for item in items %}
+      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
+        <span>{{ item.product.title }} × {{ item.qty }}</span>
+        <strong>{{ item.line_total|price_comma }} تومان</strong>
+      </div>
+    {% endfor %}
+    <div style="margin-top:16px; font-size:1.15rem; font-weight:800;">مبلغ قابل پرداخت: {{ total_toman|price_comma }} تومان</div>
+  </div>
+</div>
+{% endblock %}

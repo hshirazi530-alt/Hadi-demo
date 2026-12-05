@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load store_tags %}
+{% block title %}{{ product.title }} | {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="card" style="margin-bottom:24px;">
+    <div class="grid-2" style="align-items:start;">
+      <div style="background:#fff; border:1px solid var(--border); border-radius:14px; padding:24px; text-align:center; min-height:280px; display:grid; place-items:center;">
+        <img src="{{ product.display_image }}" alt="{{ product.title }}" style="max-width:100%; max-height:310px; object-fit:contain;"
+             onerror="this.src='/static/assets/fallback-card.svg'" />
+      </div>
+
+      <div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+          <a href="{{ product.category.get_absolute_url }}" class="badge badge-brand">{{ product.category.name }}</a>
+          <span class="badge badge-ok">✓ ضمانت اصالت و مهلت تست ({{ product.warranty_months }} ماه)</span>
+        </div>
+        <h1 style="margin:0 0 10px; font-size:1.45rem;">{{ product.title }}</h1>
+        <p class="muted small">{{ product.short_summary }}</p>
+
+        <div class="price-tag" style="font-size:1.5rem; margin:16px 0;">
+          {{ product.price_toman|price_comma }} تومان
+        </div>
+
+        {% if product.in_stock %}
+        <form method="post" action="{% url 'store:cart_add' product_id=product.id %}" style="display:flex; gap:10px; align-items:center;">
+          {% csrf_token %}
+          <input type="number" name="qty" value="1" min="1" max="{{ product.stock_qty }}" style="width:90px;" />
+          <button type="submit" class="btn btn-primary" style="flex:1;">افزودن به سبد خرید</button>
+        </form>
+        {% else %}
+          <div class="alert alert-error" style="margin-top:10px;">این کالا در حال حاضر ناموجود است.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:24px;">
+    <div class="card">
+      <h2 style="margin:0 0 10px; font-size:1.15rem;">معرفی و روش استفاده</h2>
+      <p class="small">{{ product.intro|default:product.short_summary }}</p>
+      {% if product.usage_guide %}
+        <h3 style="margin:14px 0 6px; font-size:1rem;">روش استفاده</h3>
+        <p class="small muted">{{ product.usage_guide }}</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 10px; font-size:1.15rem;">مشخصات فنی</h2>
+      {% if product.specs %}
+      <table class="clean-table">
+        {% for k, v in product.specs.items %}
+        <tr><th>{{ k }}</th><td>{{ v }}</td></tr>
+        {% endfor %}
+      </table>
+      {% else %}
+        <p class="muted small">برند: {{ product.brand }} · کد کالا: {{ product.sku }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if related %}
+  <section class="section" style="margin-top:24px; margin-bottom:24px;">
+    <h2 class="section-title" style="margin-bottom:14px;">محصولات مشابه</h2>
+    <div class="grid-4">
+      {% for rel in related %}
+      <a href="{{ rel.get_absolute_url }}" class="product-card">
+        <div class="product-thumb">
+          <img src="{{ rel.display_image }}" alt="{{ rel.title }}" onerror="this.src='/static/assets/fallback-card.svg'" />
+        </div>
+        <div class="product-body">
+          <div class="product-title">{{ rel.title }}</div>
+          <div class="price-tag">{{ rel.price_toman|price_comma }} تومان</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <div class="card">
+    <h2 style="margin:0 0 12px; font-size:1.15rem;">نظرات خریداران ({{ reviews.count }})</h2>
+    <div style="display:grid; gap:10px; margin-bottom:18px;">
+      {% for rev in reviews %}
+      <div style="padding:10px 14px; background:var(--surface-soft); border-radius:10px;">
+        <strong>{{ rev.author_name }}</strong> <span class="badge badge-warn">★ {{ rev.rating }}/5</span>
+        <div class="small muted">{{ rev.comment }}</div>
+      </div>
+      {% empty %}
+        <div class="muted small">هنوز دیدگاهی ثبت نشده است.</div>
+      {% endfor %}
+    </div>
+    <form method="post" style="display:grid; gap:10px; max-width:520px;">
+      {% csrf_token %}
+      {{ rform.author_name }}
+      {{ rform.rating }}
+      {{ rform.comment }}
+      <button type="submit" class="btn btn-outline btn-sm">ثبت دیدگاه</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

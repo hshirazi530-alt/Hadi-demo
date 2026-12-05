@@ -1,0 +1,194 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Hazhirmarket | ابزارهای زیبایی و مراقبت شخصی{% endblock %}</title>
+  <link rel="manifest" href="{% url 'store:pwa_manifest' %}" />
+  <link rel="stylesheet" href="{% static 'css/store.css' %}" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>{{ site.brand_en|default:"HAZHIR MARKET" }} · انتخابی آگاهانه برای مراقبت روزانه</span>
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <a href="{{ site.telegram_channel }}" target="_blank" rel="noopener" class="brand-pill">
+          کانال همکاری · فروش عمده، جدا از فروش تک
+        </a>
+        <a href="{% url 'store:order_track_search' %}">پیگیری سفارش</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Middle Header (Logo + 2px Brand Search + Actions) -->
+  <header class="header-middle">
+    <div class="container header-middle-inner">
+      <a href="{% url 'store:home' %}" class="brand">
+        <img
+          src="/static/assets/imgs/theme/hejrmarket-logo-240.png"
+          alt="{{ site.brand_name|default:'هژیر مارکت' }}"
+          onerror="this.style.display='none'"
+        />
+        <span class="brand-text">
+          <span>{{ site.brand_name|default:"هژیر مارکت" }}</span>
+          <small>انتخابی آگاهانه برای مراقبت روزانه</small>
+        </span>
+      </a>
+
+      <form action="{% url 'store:search' %}" method="get" class="search-box">
+        <input type="text" name="q" value="{{ request.GET.q|default:'' }}" placeholder="جست‌وجو در محصولات..." />
+        <button type="submit">جست‌وجو</button>
+      </form>
+
+      <div class="header-actions">
+        <a href="{% url 'store:wholesale_portal' %}" class="header-action-link">فروش عمده</a>
+        <a href="{% url 'sub_vault:plans' %}" class="header-action-link">اشتراک ویژه</a>
+        <a href="{% url 'store:cart_view' %}" class="header-action-link">
+          سبد خرید <span class="cart-badge">{{ cart_count }}</span>
+        </a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'store:sign_out' %}" class="header-action-link">خروج</a>
+        {% else %}
+          <a href="{% url 'store:sign_in' %}" class="header-action-link">ورود / ثبت‌نام</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <!-- Bottom Sticky Nest Header -->
+  <div class="header-bottom">
+    <div class="container header-bottom-inner">
+      <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+        <a href="{% url 'store:category_list' %}" class="btn btn-sm btn-primary">همهٔ دسته‌بندی‌ها ▾</a>
+        <nav class="main-menu">
+          <a href="{% url 'store:home' %}">صفحه اصلی</a>
+          <a href="{% url 'store:product_list' %}">محصولات</a>
+          <a href="/category/personal-care/">لوازم شخصی</a>
+          <a href="/category/health/">سلامت</a>
+          <a href="/category/perfumes/">عطر و ادکلن</a>
+          <a href="/category/home-appliances/">لوازم خانگی</a>
+          <a href="/category/digital-accessories/">دیجیتال</a>
+          <a href="{% url 'store:purchase_guide' %}">راهنمای خرید</a>
+        </nav>
+      </div>
+      <div class="hotline">
+        <div>
+          <strong>{{ site.phone|default:"09186555100" }}</strong>
+          <small>پشتیبانی و مشاوره خرید</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main style="padding: 22px 0;">
+    {% if messages %}
+      <div class="container">
+        {% for message in messages %}
+          <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer id="contact">
+    <div class="container grid-3">
+      <div>
+        <img
+          src="/static/assets/imgs/theme/hejrmarket-logo-120.png"
+          alt="{{ site.brand_name }}"
+          style="height:46px; margin-bottom:10px;"
+          onerror="this.style.display='none'"
+        />
+        <strong style="color:var(--text); font-size:1.1rem;">{{ site.brand_name }}</strong>
+        <p class="small muted">{{ site.tagline }}</p>
+        <p class="small muted">© 2026 هژیر مارکت — تمامی حقوق محفوظ است</p>
+      </div>
+      <div class="small" style="display:grid; gap:6px; align-content:start;">
+        <strong style="color:var(--brand); margin-bottom:4px;">دسترسی سریع</strong>
+        <a href="{% url 'store:product_list' %}">فروشگاه محصولات</a>
+        <a href="{% url 'store:category_list' %}">همهٔ دسته‌بندی‌ها</a>
+        <a href="{% url 'store:wholesale_portal' %}">فروش عمده (جدا از فروش تک)</a>
+        <a href="{% url 'sub_vault:plans' %}">اشتراک ویژه و فایل‌ها</a>
+        <a href="{% url 'store:purchase_guide' %}">راهنمای خرید مطمئن</a>
+        <a href="{% url 'store:order_track_search' %}">پیگیری سفارش</a>
+      </div>
+      <div class="small" style="display:grid; gap:6px; align-content:start;">
+        <strong style="color:var(--brand); margin-bottom:4px;">ارتباط با {{ site.brand_en|default:"Hazhirmarket" }}</strong>
+        <span>تلفن: <a href="tel:{{ site.phone }}">{{ site.phone }}</a></span>
+        <span>ایمیل: <a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+        <span>نشانی فروشگاه: {{ site.address }}</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Exact Floating Help Drawer (Matching hazhirmarket.com) -->
+  <button class="help-fab" type="button" onclick="toggleHelpDrawer()">راهنمای خرید</button>
+  <div id="helpDrawer" class="help-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <strong>راهنمای خرید {{ site.brand_name }}</strong>
+      <button type="button" onclick="toggleHelpDrawer()" style="background:none;border:none;font-size:1.2rem;cursor:pointer;">×</button>
+    </div>
+    <p class="small muted" style="margin:0;">سلام! چطور می‌توانیم در انتخاب محصول به شما کمک کنیم؟ یک موضوع را انتخاب کنید.</p>
+
+    <div class="help-tabs">
+      <button type="button" class="help-tab active" onclick="showHelpTopic(0, this)">انتخاب محصول</button>
+      <button type="button" class="help-tab" onclick="showHelpTopic(1, this)">گارانتی</button>
+      <button type="button" class="help-tab" onclick="showHelpTopic(2, this)">ارسال و پیگیری</button>
+      <button type="button" class="help-tab" onclick="showHelpTopic(3, this)">ارتباط با فروشگاه</button>
+    </div>
+    <p id="helpTopicText" class="small" style="background:var(--surface-soft); padding:10px; border-radius:10px; margin:0 0 10px;">
+      محصولات را بررسی کنید و برای مشاوره از راه‌های ارتباطی پایین استفاده کنید.
+    </p>
+
+    <div class="small" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <a href="{{ site.instagram_url }}" target="_blank" style="color:var(--brand);font-weight:700;">اینستاگرام</a> ·
+      <a href="https://t.me/hazhir_markett" target="_blank" style="color:var(--brand);font-weight:700;">تلگرام</a> ·
+      <a href="{{ site.whatsapp_url }}" target="_blank" style="color:var(--brand);font-weight:700;">واتس‌اپ</a>
+    </div>
+
+    <form id="fabCallbackForm" style="display:grid; gap:8px;">
+      <label class="small" style="font-weight:700;">شماره موبایل (+989 و ۹ رقم) *</label>
+      <input id="fabPhone" type="text" placeholder="+989123456789" required />
+      <button type="submit" class="btn btn-primary btn-sm">ثبت شماره برای تماس</button>
+      <small id="fabStatus" class="muted"></small>
+    </form>
+  </div>
+
+  <script>
+    const helpTopics = [
+      "محصولات را بررسی کنید و برای مشاوره از راه‌های ارتباطی پایین استفاده کنید.",
+      "اگر برای کالایی گارانتی ارائه شود، مدت و هزینهٔ آن در صفحهٔ همان کالا نمایش داده می‌شود.",
+      "برای زمان و هزینهٔ ارسال یا پیگیری سفارش از راه‌های ارتباطی یا صفحه پیگیری استفاده کنید.",
+      "برای ارتباط مستقیم با فروشگاه با شماره 09186555100 یا ایمیل markethazhir@gmail.com در ارتباط باشید."
+    ];
+    function showHelpTopic(idx, btn) {
+      document.getElementById("helpTopicText").textContent = helpTopics[idx] || "";
+      document.querySelectorAll(".help-tab").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+    function toggleHelpDrawer() {
+      document.getElementById("helpDrawer").classList.toggle("open");
+    }
+    const fabForm = document.getElementById("fabCallbackForm");
+    if (fabForm) {
+      fabForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const phone = document.getElementById("fabPhone").value.trim();
+        const statusEl = document.getElementById("fabStatus");
+        const res = await fetch("{% url 'store:api_callback' %}", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone, source_page: window.location.pathname })
+        });
+        const data = await res.json();
+        statusEl.textContent = data.message || data.error || "ثبت شد";
+        statusEl.style.color = data.ok ? "#2b8a3e" : "#991b1b";
+        if (data.ok) document.getElementById("fabPhone").value = "";
+      });
+    }
+  </script>
+</body>
+</html>

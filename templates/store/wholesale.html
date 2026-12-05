@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load store_tags %}
+{% block title %}فروش عمده و همکاری B2B | {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container grid-2">
+  <div class="card">
+    <h1 style="margin:0 0 10px; font-size:1.35rem;">فروش عمده مستقیم از بانه</h1>
+    <p class="muted small">ویژه فروشگاه‌ها، آرایشگاه‌ها و همکاران سراسر کشور با نرخ همکاری رقابتی.</p>
+    <table class="clean-table">
+      <thead><tr><th>محصول</th><th>قیمت عمده</th><th>حداقل تعداد</th></tr></thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td>{{ p.title }}</td>
+          <td><strong>{{ p.effective_wholesale|price_comma }} تومان</strong></td>
+          <td>{{ p.min_wholesale_qty }} عدد</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2 style="margin:0 0 12px; font-size:1.2rem;">ثبت سفارش یا استعلام عمده</h2>
+    <form method="post" style="display:grid; gap:10px;">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">ارسال استعلام عمده</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

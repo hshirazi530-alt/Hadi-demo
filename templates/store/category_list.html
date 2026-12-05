@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}همهٔ دسته‌بندی‌ها | {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">فهرست کامل</span>
+      <h1 class="section-title">دسته‌بندی‌های هژیر مارکت</h1>
+    </div>
+    <a href="{% url 'store:product_list' %}" class="btn btn-sm btn-primary">مشاهده همه کالاها</a>
+  </div>
+  <div class="grid-4">
+    {% for cat in categories %}
+    <a href="{{ cat.get_absolute_url }}" class="cat-card">
+      <div class="cat-thumb">
+        <img src="{{ cat.display_image }}" alt="{{ cat.name }}" onerror="this.src='/static/assets/fallback-card.svg'" />
+      </div>
+      <div class="cat-body">
+        <div>
+          <h2 style="margin:0 0 6px; font-size:1.05rem;">{{ cat.name }}</h2>
+          <p class="muted small" style="margin:0;">{{ cat.description }}</p>
+        </div>
+        <span style="color:var(--primary); font-weight:700; font-size:0.84rem; margin-top:10px;">مشاهده محصولات ←</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

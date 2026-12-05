@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load store_tags %}
+{% block title %}پیگیری سفارش | {{ site.brand_name }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:720px;">
+  <div class="card">
+    <h1 style="margin:0 0 12px; font-size:1.35rem;">پیگیری وضعیت سفارش</h1>
+    <form method="get" style="display:flex; gap:10px; margin-bottom:20px;">
+      <input type="text" name="ref" value="{{ ref|default:'' }}" placeholder="کد پیگیری مثلاً HM-1A2B3C4D" />
+      <button type="submit" class="btn btn-primary">جست‌وجو</button>
+    </form>
+
+    {% if order %}
+      <div style="padding:16px; background:#f8fafc; border-radius:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>کد پیگیری: {{ order.reference }}</strong>
+          <span class="badge badge-ok">{{ order.get_status_display }}</span>
+        </div>
+        <div class="small muted" style="margin-top:6px;">نام: {{ order.full_name }} | مبلغ کل: {{ order.total_toman|price_comma }} تومان</div>
+      </div>
+    {% elif ref %}
+      <div class="alert alert-error">سفارشی با کد «{{ ref }}» پیدا نشد.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
