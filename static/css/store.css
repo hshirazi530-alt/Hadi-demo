@@ -27,7 +27,7 @@ a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 .container { max-width: 1380px; margin: 0 auto; padding: 0 20px; }
 
-/* Header Top Bar (Nest / HazhirMarket exact style) */
+/* Header Top Bar */
 .topbar {
   background: #ffffff;
   color: var(--muted);
