@@ -1,8 +1,27 @@
-# 🛍️ هژیر مارکت — نسخه کامل و آفلاین (Django 5.2)
+# 🛍️ آرین استور — پلتفرم فروشگاهی کامل با جنگو ۵.۲
 
-**کپی کامل، ماژولار و قابل‌اجرای فروشگاه [hazhirmarket.com](https://hazhirmarket.com/)** — با همهٔ تصاویر لوکال‌شده و آمادهٔ استفاده در هر پروژهٔ دیگر.
+**Arian Store** — یک فروشگاه آنلاین کامل، فارسی/RTL و آماده‌ی تولید با **Django 5.2** + **Python 3.12**
+کاتالوگ · سبد خرید · چک‌اوت · پرداخت · رهگیری سفارش · فروش عمده B2B · پنل ادمین · SEO · PWA · Docker
 
-> 🔁 این مخزن جایگزین نسخهٔ ناقص قبلی است. نسخهٔ قدیمی در شاخهٔ [`legacy-backup-v0`](../../tree/legacy-backup-v0) و تگ `legacy-main-snapshot` محفوظ است.
+[![Django](https://img.shields.io/badge/Django-5.2-092E20?style=flat-square&logo=django)](https://www.djangoproject.com/)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+[![Tests](https://img.shields.io/badge/Tests-5%2F5%20passing-brightgreen?style=flat-square)](#-تست)
+[![License](https://img.shields.io/badge/License-Commercial-orange?style=flat-square)](LICENSE_COMMERCIAL.md)
+[![Deploy](https://img.shields.io/badge/Deploy-Render%20%7C%20Docker-46E3B7?style=flat-square)](#-استقرار)
+
+---
+
+## 📸 گالری
+
+![Arian Store — 9 screens overview](docs/screenshots/gallery_grid.jpg)
+
+| صفحه اصلی | کاتالوگ | صفحه محصول |
+|---|---|---|
+| ![](docs/screenshots/home.jpg) | ![](docs/screenshots/products.jpg) | ![](docs/screenshots/product_detail.jpg) |
+
+| فروش عمده B2B | رهگیری سفارش | اشتراک |
+|---|---|---|
+| ![](docs/screenshots/wholesale.jpg) | ![](docs/screenshots/order_track.jpg) | ![](docs/screenshots/subscriptions.jpg) |
 
 ---
 
@@ -10,12 +29,12 @@
 
 | # | ماژول | توضیح |
 |---|-------|-------|
-| 1 | **صفحه اصلی / PWA / SEO** | اسلایدر ۶ اسلایدی تمام‌عرض، ۴ بنر تحریریه، `manifest.webmanifest`، `sitemap.xml`، `robots.txt`، میدل‌ور ریدایرکت ۳۰۱ SEO |
-| 2 | **کاتالوگ و مقایسه** | دسته‌بندی‌ها، جست‌وجوی محصولات، جدول مقایسه محصولات هم‌دسته، نظرات خریداران |
-| 3 | **ایمپورت کاتالوگ** | دستور `import_catalog_csv` برای ایمپورت از Excel/CSV/Drive + تبدیل خودکار WebP + قفل Draft (کالای تأییدنشده منتشر نمی‌شود) |
-| 4 | **سبد، پرداخت و پیگیری** | سبد سشن‌محور، چک‌اوت، پرداخت (آمادهٔ زرین‌پال)، کاهش خودکار موجودی، پیگیری با کد یکتا `HM-XXXXXXXX` |
-| 5 | **فروش عمده (B2B)** | پورتال استعلام عمده با اعتبارسنجی موبایل ایرانی، فرم درخواست تماس (Callback)، API ثبت سرنخ |
-| 6 | **زیرساخت تولید** | Gunicorn + WhiteNoise + PostgreSQL + Docker (`Dockerfile` / `docker-compose.yml`) |
+| 1 | **ویترین و SEO** | صفحه اصلی با اسلایدر ۶ اسلایدی، بنرها، جدول مقایسه، `manifest.webmanifest`، `sitemap.xml`، `robots.txt`، میدل‌ور ریدایرکت ۳۰۱ |
+| 2 | **کاتالوگ و نظرات** | دسته‌بندی، جستجو، صفحه محصول با مشخصات/سوالات متداول، نظرات خریداران با امتیاز |
+| 3 | **ایمپورت کاتالوگ** | دستور `import_catalog_csv` + تبدیل تصویر به WebP + قفل Draft (کالای تأییدنشده منتشر نمی‌شود) |
+| 4 | **سبد، پرداخت، رهگیری** | سبد سشن‌محور، چک‌اوت، اتصال زرین‌پال، کاهش خودکار موجودی، کد پیگیری یکتا `HM-XXXXXXXX` |
+| 5 | **فروش عمده B2B** | پورتال استعلام عمده، حداقل سفارش، قیمت عمده هر کالا، فرم Callback با اعتبارسنجی موبایل ایرانی |
+| 6 | **زیرساخت تولید** | Gunicorn + WhiteNoise + PostgreSQL + Docker + `render.yaml` (استقرار یک‌کلیکی) |
 
 ---
 
@@ -26,7 +45,7 @@
 RUN_WINDOWS.bat
 ```
 
-### لینوکس / مک / Git-Bash
+### لینوکس / مک
 ```bash
 bash RUN_LOCAL.sh
 ```
@@ -38,6 +57,7 @@ python -m venv .venv
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py seed_hazhir_clean
+python manage.py transform_brand_arian     # تبدیل برند به آرین استور
 python manage.py runserver
 ```
 
@@ -47,9 +67,27 @@ python manage.py runserver
 
 ---
 
-## 📸 تصاویر
+## 📦 استقرار
 
-هر **۳۶ تصویر** سایت اصلی (لوگو، اسلایدرها، بنرها، دسته‌بندی‌ها و ۱۸ عکس محصول) دانلود و در `static/` و `media/` لوکال شده‌اند. **سایت بدون اینترنت هم کامل نمایش داده می‌شود.**
+### Render.com (یک‌کلیکی)
+1. مخزن را به Render متصل کنید → **New +** → **Blueprint** → انتخاب مخزن
+2. Render فایل `render.yaml` را خودکار می‌خواند → **Apply**
+3. بعد از ۵–۱۰ دقیقه سایت روی `https://YOUR-NAME.onrender.com` بالا می‌آید
+
+### Docker
+```bash
+docker compose up --build
+```
+
+### متغیرهای محیطی (.env)
+```env
+SECRET_KEY=your-long-random-secret
+DEBUG=False
+ALLOWED_HOSTS=yourdomain.com
+CSRF_TRUSTED_ORIGINS=https://yourdomain.com
+DATABASE_URL=postgres://user:pass@host:5432/db   # اختیاری
+ZARINPAL_MERCHANT_ID=your-merchant-id            # اختیاری
+```
 
 ---
 
@@ -59,33 +97,36 @@ python manage.py runserver
 ├── manage.py
 ├── config/                  # settings, urls, wsgi
 ├── store/                   # اپ اصلی فروشگاه
-│   ├── models.py            # Category, Product, Order, Review, SiteConfig, SeoRedirect
-│   ├── views.py             # ۲۶ ویو (خانه → کاتالوگ → سبد → پرداخت → رهگیری)
-│   ├── forms.py             # فرم‌های چک‌اوت، نظرات، عمده، Callback
+│   ├── models.py            # 8 مدل: Category, Product, Order, Review, SiteConfig, SeoRedirect ...
+│   ├── views.py             # 21 ویو (خانه → کاتالوگ → سبد → پرداخت → رهگیری)
+│   ├── forms.py             # چک‌اوت، نظرات، عمده، Callback
 │   ├── middleware.py        # ریدایرکت ۳۰۱ SEO
 │   ├── sitemaps.py
 │   └── management/commands/
-│       ├── seed_hazhir_clean.py       # دادهٔ دقیق هژیر مارکت
-│       └── import_catalog_csv.py      # ایمپورت کاتالوگ CSV
-├── sub_vault/               # ماژول اشتراک دیجیتال
-├── templates/               # قالب‌های RTL فارسی
-├── static/                  # CSS + تصاویر سایت (لوکال)
-└── media/                   # تصاویر محصولات (لوکال)
+│       ├── seed_hazhir_clean.py       # داده نمونه
+│       ├── transform_brand_arian.py   # تبدیل برند به آرین استور
+│       └── import_catalog_csv.py      # ایمپورت CSV
+├── sub_vault/               # ماژول اشتراک دیجیتال (3 مدل)
+├── templates/               # 13 قالب RTL فارسی
+├── static/                  # CSS + تصاویر
+├── media/                   # تصاویر محصولات
+├── docs/screenshots/        # گالری این README
+├── Dockerfile · docker-compose.yml · render.yaml · build.sh · Procfile
+└── LICENSE_COMMERCIAL.md    # لایسنس تجاری دوزبانه
 ```
 
 ---
 
 ## ⚙️ استفاده در پروژهٔ دیگر
 
-1. **برند**: در ادمین → `SiteConfig` نام، لوگو، رنگ‌ها، تلفن، آدرس را تغییر دهید.
-2. **رنگ‌ها**: اصلی `#F79A19` و تأکیدی `#253D4E` در همان صفحه قابل تغییرند.
-3. **زرین‌پال**: متغیر `ZARINPAL_MERCHANT_ID` را ست کنید.
-4. **دیتابیس**: متغیر `DATABASE_URL` (PostgreSQL) — پیش‌فرض SQLite.
-5. **ایمپورت محصولات**:
-   ```bash
-   python manage.py import_catalog_csv مسیر/فایل.csv
-   ```
-6. **قبل از استقرار**: `SECRET_KEY` و `DEBUG=False` را در متغیرهای محیطی ست کنید (نمونه: `.env.example`).
+| هدف | روش |
+|---|---|
+| **تغییر برند** | ادمین → `SiteConfig` (نام، لوگو، رنگ، تلفن، آدرس) |
+| **رنگ‌ها** | `primary_color` `#C2703D` · `accent_color` `#1F3A4D` در همان صفحه |
+| **درگاه زرین‌پال** | متغیر `ZARINPAL_MERCHANT_ID` |
+| **PostgreSQL** | متغیر `DATABASE_URL` |
+| **ایمپورت محصولات** | `python manage.py import_catalog_csv مسیر/فایل.csv` |
+| **محصولات واقعی** | ادمین → Products → وضعیت را `Published` کنید |
 
 ---
 
@@ -96,5 +137,13 @@ python manage.py test
 # Ran 5 tests — OK
 ```
 
-## 📄 مجوز
-MIT — فایل `LICENSE` را ببینید.
+---
+
+## 📄 لایسنس
+
+**لایسنس تجاری** — یک فروشگاه زنده، تغییر آزاد، بدون فروش مجدد. جزئیات: [LICENSE_COMMERCIAL.md](LICENSE_COMMERCIAL.md)
+
+## 📬 ارتباط
+
+- GitHub: [hshirazi530-alt/Hadi-demo](https://github.com/hshirazi530-alt/Hadi-demo)
+- Telegram: `@arianstore_support`
